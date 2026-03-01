@@ -1,0 +1,51 @@
+[project]
+name = "helm-values-sorter"
+version = "0.1.0"
+description = "Sort Helm values.yaml according to default.yaml key order"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ruamel.yaml",
+    "click",
+]
+
+[project.scripts]
+helm-values-sort = "helm_values_sorter.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pre-commit>=4.5.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.15.4",
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_optional = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=helm_values_sorter --cov-report=term-missing --cov-fail-under=100"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["helm_values_sorter"]
