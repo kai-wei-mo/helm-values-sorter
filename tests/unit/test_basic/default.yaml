@@ -1,0 +1,10 @@
+alpha:
+  bravo: null
+  charlie: []
+  delta:
+    echo:
+      foxtrot: true
+      golf: false
+
+hotel:
+  india: 1

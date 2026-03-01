@@ -1,0 +1,11 @@
+hotel:
+  india: value_i
+
+alpha:
+  delta:
+    echo:
+      golf: value_g
+      foxtrot: value_f
+
+  charlie: value_c
+  bravo: value_b

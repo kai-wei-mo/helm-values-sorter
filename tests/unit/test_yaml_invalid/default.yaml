@@ -1,0 +1,5 @@
+alpha:
+  delta:
+    echo:
+      foxtrot: true
+      golf: false
